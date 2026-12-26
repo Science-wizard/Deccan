@@ -1,0 +1,187 @@
+@import "tailwindcss";
+
+@theme {
+  --color-charcoal: #171714;
+  --color-parchment: #e9dfc9;
+  --color-parchment-light: #f4eedd;
+  --color-sandstone: #b69b72;
+  --color-gold: #a98a50;
+  --color-olive: #62654b;
+  --color-ink: #39382f;
+  --color-water: #7fa3ad;
+
+  --font-display: "Fraunces", "Georgia", serif;
+  --font-sans: "Inter", ui-sans-system, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  background: var(--color-charcoal);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- MapLibre ---------- */
+.maplibregl-map {
+  font-family: var(--font-sans);
+}
+.maplibregl-ctrl-attrib {
+  font-size: 9px;
+  background: rgba(244, 238, 221, 0.75);
+}
+.maplibregl-ctrl-group {
+  background: var(--color-parchment-light);
+  border: 1px solid rgba(57, 56, 47, 0.25);
+  box-shadow: 0 2px 10px rgba(23, 23, 20, 0.18);
+}
+.maplibregl-ctrl-group button {
+  background: transparent;
+}
+.maplibregl-ctrl-group button:hover {
+  background: rgba(169, 138, 80, 0.18);
+}
+
+/* ---------- Place markers (DOM markers: always visible, style-independent) ---------- */
+.deccan-marker {
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+.deccan-marker__dot {
+  width: 15px;
+  height: 15px;
+  border-radius: 9999px 9999px 9999px 2px;
+  transform: rotate(-45deg);
+  background: var(--marker-color, #a98a50);
+  border: 2px solid #f4eedd;
+  box-shadow: 0 1px 5px rgba(23, 23, 20, 0.45);
+  transition: transform 140ms ease, width 140ms ease, height 140ms ease;
+}
+.deccan-marker:hover .deccan-marker__dot,
+.deccan-marker:focus-visible .deccan-marker__dot {
+  transform: rotate(-45deg) scale(1.25);
+}
+.deccan-marker[data-selected="true"] .deccan-marker__dot {
+  width: 19px;
+  height: 19px;
+  background: #171714;
+  border-color: #a98a50;
+}
+.deccan-marker__label {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 2px);
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.02em;
+  background: rgba(23, 23, 20, 0.88);
+  color: #e9dfc9;
+  padding: 2px 6px;
+  border-radius: 3px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 120ms ease;
+}
+.deccan-marker:hover .deccan-marker__label,
+.deccan-marker:focus-visible .deccan-marker__label,
+.deccan-marker[data-selected="true"] .deccan-marker__label {
+  opacity: 1;
+}
+
+/* ---------- Century slider ---------- */
+input[type="range"].century-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 28px;
+  background: transparent;
+  cursor: pointer;
+}
+input[type="range"].century-slider::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    to right,
+    #a98a50 0%,
+    #a98a50 var(--fill, 100%),
+    rgba(233, 223, 201, 0.28) var(--fill, 100%)
+  );
+}
+input[type="range"].century-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  margin-top: -8px;
+  border-radius: 9999px;
+  background: #e9dfc9;
+  border: 3px solid #a98a50;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
+}
+input[type="range"].century-slider::-moz-range-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: rgba(233, 223, 201, 0.28);
+}
+input[type="range"].century-slider::-moz-range-progress {
+  height: 4px;
+  border-radius: 9999px;
+  background: #a98a50;
+}
+input[type="range"].century-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #e9dfc9;
+  border: 3px solid #a98a50;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
+}
+input[type="range"].century-slider:focus-visible {
+  outline: 2px solid #a98a50;
+  outline-offset: 2px;
+}
+
+/* thin archival scrollbars */
+.archival-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(169, 138, 80, 0.6) transparent;
+}
+.archival-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.archival-scroll::-webkit-scrollbar-thumb {
+  background: rgba(169, 138, 80, 0.55);
+  border-radius: 9999px;
+}
+
+@keyframes timeline-flash {
+  0% { box-shadow: inset 0 0 0 0 rgba(169, 138, 80, 0); }
+  30% { box-shadow: inset 0 0 0 2px rgba(169, 138, 80, 0.9); }
+  100% { box-shadow: inset 0 0 0 0 rgba(169, 138, 80, 0); }
+}
+.timeline-flash {
+  animation: timeline-flash 900ms ease-out 2;
+}
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.rise-in {
+  animation: rise-in 260ms ease-out both;
+}

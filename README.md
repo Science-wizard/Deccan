@@ -962,3 +962,58 @@ They are standing inside a history that began centuries before them.
 **One city. Four centuries. Countless layers.**
 
 *Explore the city beneath the city.*
+
+---
+
+# Implementation (built MVP)
+
+The working application implementing §§9–12 lives in this repository.
+
+**Live site:** https://science-wizard.github.io/Deccan/
+
+**Stack:** Vite + React + TypeScript + Tailwind CSS v4 + MapLibre GL JS
+(a static single-page build, matching the sibling atlas projects in this
+ecosystem; no backend — all data is bundled locally, preferences persist
+in `localStorage`). The brief suggested Next.js; a static SPA was chosen
+because the whole experience is one map canvas, and it deploys unchanged
+to GitHub Pages from `main` / `docs`.
+
+**Run locally**
+
+```sh
+npm install
+npm run dev      # development server
+npm test         # temporal-engine test suite (vitest)
+npm run build    # type-check + production build into dist/
+npm run preview  # serve the production build
+```
+
+For GitHub Pages: build into `docs/` (`npx vite build --outDir docs`)
+and point Pages at `main` / `docs`. The Vite base is relative (`./`), so
+the build works under any mount path.
+
+**What's implemented**
+
+- All six eras (§2) with a continuous century slider (1591–present),
+  milestone stops (1591, 1724, 1857, 1908, 1948, 1956, 1990, 2000, 2017,
+  present), play/pause, previous/next era and reset-to-present (§3.1).
+- Temporal engine (`src/lib/temporal-engine.ts`): features and places
+  render only inside their validity ranges — e.g. Hyderabad Metro appears
+  only from 2017, Begumpet Airport leaves the map after 2008.
+- 37 catalogued places (≥ the 20 in §9 Phase 3) with coordinates,
+  establishment years (uncertainty flagged as “c.” with dating notes),
+  descriptions, significance, sources, and era visibility.
+- Time-aware layers (§3.2): Musi River, Hussain Sagar, Osman Sagar,
+  Himayat Sagar, Durgam Cheruvu; era city extents (interpretive
+  reconstructions, labelled as such); 1874 railway, Tank Bund, Necklace
+  Road, Outer Ring Road, Metro lines, airport expressway. Toggleable.
+- Place detail panels (§3.3), global historical search (§3.5),
+  One Place a Day — deterministic by date, with previous-day browsing
+  (§3.4), and split-screen camera-synced era comparison (§3.6).
+- Archival visual design per §5 (`#171714`, `#E9DFC9`, `#B69B72`,
+  `#A98A50`, `#62654B`, `#39382F`; Fraunces / Inter / JetBrains Mono).
+
+**Data honesty:** coordinates are modern site locations. Boundaries,
+shorelines and alignments are schematic reconstructions from the modern
+landscape — never presented as archival survey (see the About panel in
+the app for per-place dating notes and source institutions).

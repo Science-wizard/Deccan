@@ -1,0 +1,167 @@
+/**
+ * Time-aware map layers (README §3.2, §9 Phase 4). Geometry lives in
+ * lib/map-engine.ts; this file catalogues WHAT exists and WHEN.
+ * All geometry here is an interpretive reconstruction from the modern
+ * landscape — labelled as such in the UI, never as archival survey.
+ */
+import type { HistoricalFeature } from "../types/historical-feature";
+
+export interface LayerFeatureDef extends HistoricalFeature {
+  /** Which toggle-group controls this feature. */
+  layer: "water" | "infrastructure" | "boundaries" | "settlements";
+  kind: "river" | "lake" | "boundary" | "road" | "rail" | "metro" | "ring";
+}
+
+export const LAYER_FEATURES: LayerFeatureDef[] = [
+  {
+    id: "musi-river",
+    name: "Musi River",
+    category: "waterbody",
+    layer: "water",
+    kind: "river",
+    coordinates: [78.474, 17.36],
+    validFrom: 1591,
+    approximate: true,
+    description: "The river Hyderabad was founded beside — north bank for the city, floods and bridges to the south.",
+    sources: ["HMDA", "Telangana State Archives"],
+  },
+  {
+    id: "hussain-sagar-lake",
+    name: "Hussain Sagar",
+    category: "waterbody",
+    layer: "water",
+    kind: "lake",
+    coordinates: [78.473, 17.4246],
+    validFrom: 1562,
+    approximate: true,
+    description: "Lake dammed across a Musi tributary in 1562; shoreline simplified here.",
+    sources: ["HMDA"],
+  },
+  {
+    id: "osman-sagar-lake",
+    name: "Osman Sagar (Gandipet)",
+    category: "waterbody",
+    layer: "water",
+    kind: "lake",
+    coordinates: [78.283, 17.373],
+    validFrom: 1920,
+    approximate: true,
+    description: "Reservoir completed 1920 after the 1908 floods.",
+    sources: ["HMDA"],
+  },
+  {
+    id: "himayat-sagar-lake",
+    name: "Himayat Sagar",
+    category: "waterbody",
+    layer: "water",
+    kind: "lake",
+    coordinates: [78.35, 17.331],
+    validFrom: 1927,
+    approximate: true,
+    description: "Reservoir completed 1927, paired with Osman Sagar.",
+    sources: ["HMDA"],
+  },
+  {
+    id: "durgam-cheruvu",
+    name: "Durgam Cheruvu",
+    category: "waterbody",
+    layer: "water",
+    kind: "lake",
+    coordinates: [78.381, 17.432],
+    validFrom: 1591,
+    approximate: true,
+    description: "Rock-valley lake in Jubilee Hills/Madhapur — its form today is modern; shown as a longstanding waterbody.",
+    sources: ["HMDA"],
+  },
+  {
+    id: "railway-1874",
+    name: "First railway (1874)",
+    category: "transport",
+    layer: "infrastructure",
+    kind: "rail",
+    coordinates: [78.4669, 17.3806],
+    validFrom: 1874,
+    approximate: true,
+    description: "Secunderabad–Hyderabad line of 1874, simplified.",
+    sources: ["Telangana State Archives"],
+  },
+  {
+    id: "tank-bund-road",
+    name: "Tank Bund",
+    category: "transport",
+    layer: "infrastructure",
+    kind: "road",
+    coordinates: [78.475, 17.416],
+    validFrom: 1562,
+    approximate: true,
+    description: "Dam-road across Hussain Sagar (widened 1946).",
+    sources: ["HMDA"],
+  },
+  {
+    id: "necklace-road-line",
+    name: "Necklace Road",
+    category: "transport",
+    layer: "infrastructure",
+    kind: "road",
+    coordinates: [78.452, 17.425],
+    validFrom: 1996,
+    approximate: true,
+    description: "Western lakefront boulevard, mid-1990s.",
+    sources: ["HMDA"],
+  },
+  {
+    id: "orr-ring",
+    name: "Outer Ring Road",
+    category: "transport",
+    layer: "infrastructure",
+    kind: "ring",
+    coordinates: [78.36, 17.425],
+    validFrom: 2008,
+    approximate: true,
+    description: "Expressway ring begun with sections from 2008 (completed in stages).",
+    sources: ["HMDA"],
+  },
+  {
+    id: "metro-red",
+    name: "Metro Red Line",
+    category: "transport",
+    layer: "infrastructure",
+    kind: "metro",
+    coordinates: [78.447, 17.437],
+    validFrom: 2017,
+    approximate: true,
+    description: "Miyapur–LB Nagar corridor, opened from 2017 (simplified alignment).",
+    sources: ["HMRL"],
+  },
+  {
+    id: "metro-blue",
+    name: "Metro Blue Line",
+    category: "transport",
+    layer: "infrastructure",
+    kind: "metro",
+    coordinates: [78.447, 17.437],
+    validFrom: 2019,
+    approximate: true,
+    description: "Nagole–Raidurg corridor, completed 2019 (simplified alignment).",
+    sources: ["HMRL"],
+  },
+  {
+    id: "airport-link",
+    name: "Airport corridor (PV Narasimha Rao Expressway)",
+    category: "transport",
+    layer: "infrastructure",
+    kind: "road",
+    coordinates: [78.4294, 17.2403],
+    validFrom: 2009,
+    approximate: true,
+    description: "Elevated expressway to Shamshabad airport, opened 2009 (simplified).",
+    sources: ["HMDA"],
+  },
+];
+
+/** Era boundary features are generated in map-engine from ERAS radii. */
+export const CATEGORY_LAYER: Record<string, "water" | "infrastructure" | "boundaries" | "settlements"> = {
+  waterbody: "water",
+  transport: "infrastructure",
+  infrastructure: "infrastructure",
+};
