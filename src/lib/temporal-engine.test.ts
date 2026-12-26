@@ -36,7 +36,7 @@ describe("getVisibleFeatures", () => {
 
 describe("places are never shown before they existed", () => {
   it("catalogues at least 20 researched places, each sourced and dated", () => {
-    expect(PLACES.length).toBeGreaterThanOrEqual(20);
+    expect(PLACES.length).toBeGreaterThanOrEqual(60);
     for (const p of PLACES) {
       expect(p.establishedYear, p.id).toBeTypeOf("number");
       expect(p.sources.length, p.id).toBeGreaterThanOrEqual(1);
@@ -66,6 +66,21 @@ describe("places are never shown before they existed", () => {
     expect(isPlaceVisibleAt(begumpet, 2007)).toBe(true);
     expect(isPlaceVisibleAt(begumpet, 2009)).toBe(false);
     expect(isPlaceVisibleAt(placeById("rgia-airport")!, 2008)).toBe(true);
+  });
+
+  it("modern Hyderabad places appear only in their own era", () => {
+    // Buddha Statue (1992), IKEA (2018), Durgam Cheruvu bridge (2020), Birla Mandir (1976)
+    expect(isPlaceVisibleAt(placeById("buddha-statue")!, 1991)).toBe(false);
+    expect(isPlaceVisibleAt(placeById("buddha-statue")!, 1992)).toBe(true);
+    expect(isPlaceVisibleAt(placeById("ikea-hyderabad")!, 2017)).toBe(false);
+    expect(isPlaceVisibleAt(placeById("ikea-hyderabad")!, 2018)).toBe(true);
+    expect(isPlaceVisibleAt(placeById("durgam-cheruvu-bridge")!, 2019)).toBe(false);
+    expect(isPlaceVisibleAt(placeById("durgam-cheruvu-bridge")!, 2020)).toBe(true);
+    expect(isPlaceVisibleAt(placeById("birla-mandir")!, 1975)).toBe(false);
+    expect(isPlaceVisibleAt(placeById("birla-mandir")!, 1976)).toBe(true);
+    expect(isPlaceVisibleAt(placeById("iiit-hyderabad")!, 1998)).toBe(true);
+    // Unique ids across the whole catalogue
+    expect(new Set(PLACES.map((p) => p.id)).size).toBe(PLACES.length);
   });
 
   it("pre-1591 places (Golconda, Hussain Sagar) are already visible in 1591", () => {

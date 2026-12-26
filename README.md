@@ -1000,7 +1000,7 @@ the build works under any mount path.
 - Temporal engine (`src/lib/temporal-engine.ts`): features and places
   render only inside their validity ranges — e.g. Hyderabad Metro appears
   only from 2017, Begumpet Airport leaves the map after 2008.
-- 37 catalogued places (≥ the 20 in §9 Phase 3) with coordinates,
+- 60 catalogued places (≥ the 20 in §9 Phase 3) with coordinates,
   establishment years (uncertainty flagged as “c.” with dating notes),
   descriptions, significance, sources, and era visibility.
 - Time-aware layers (§3.2): Musi River, Hussain Sagar, Osman Sagar,
