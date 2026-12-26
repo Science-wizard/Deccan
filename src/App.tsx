@@ -477,6 +477,27 @@ export default function App() {
 
               <section className="border-t border-ink/15 pt-3 font-mono text-[10.5px] leading-relaxed text-ink/60">
                 <p>
+                  Live site:{" "}
+                  <a
+                    href="https://science-wizard.github.io/Deccan/"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="font-semibold text-gold underline decoration-gold/60 underline-offset-2 hover:text-ink"
+                  >
+                    science-wizard.github.io/Deccan
+                  </a>
+                  <br />
+                  Source:{" "}
+                  <a
+                    href="https://github.com/Science-wizard/Deccan"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="font-semibold text-gold underline decoration-gold/60 underline-offset-2 hover:text-ink"
+                  >
+                    github.com/Science-wizard/Deccan
+                  </a>
+                </p>
+                <p className="mt-2">
                   Built with React, TypeScript, Tailwind CSS and MapLibre GL. No backend: data is bundled locally;
                   only your timeline year, layer choices and last-viewed place are kept in this browser
                   (localStorage). Map © OpenStreetMap contributors, © CARTO.
